@@ -44,15 +44,5 @@ http://localhost:8000
 
 ## 数据维护
 
-- 作者与作品数据主要维护在 `data.json` / `data.js`。
-- 术语数据主要维护在 `data_shuyu.json` / `data_shuyu.js`。
-- 如果修改 JSON 数据后页面没有变化，需要同步更新对应的 `.js` 数据文件。
-
-## GitHub 推送
-
-本项目已经初始化为 Git 仓库。后续如果要推送到 GitHub，需要先创建远程仓库，然后添加远程地址：
-
-```bash
-git remote add origin https://github.com/<your-username>/<repo-name>.git
-git push -u origin main
-```
+- 作者与作品数据主要维护在 `data.js`。
+- 术语数据主要维护在 `data_shuyu.js`。
