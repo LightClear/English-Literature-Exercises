@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>英美文学作品刷题</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="quiz-panel" aria-labelledby="quiz-title">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Author & Works</p>
+            <h1 id="quiz-title">英美文学作品刷题</h1>
+          </div>
+
+          <div class="controls">
+            <label class="toggle-control" for="show-chinese">
+              <input id="show-chinese" type="checkbox">
+              <span>显示中文</span>
+            </label>
+
+            <label class="toggle-control" for="auto-next">
+              <input id="auto-next" type="checkbox" checked>
+              <span>自动下一题</span>
+            </label>
+
+            <label class="option-control" for="option-count">
+              <span>选项数</span>
+              <select id="option-count">
+                <option value="4" selected>4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="8">8</option>
+              </select>
+            </label>
+          </div>
+        </header>
+
+        <nav class="mode-tabs" aria-label="刷题模式">
+          <button id="author-mode" class="mode-tab active" type="button">作品选择</button>
+          <button id="term-mode" class="mode-tab" type="button">术语默写</button>
+        </nav>
+
+        <div id="author-score" class="score-row" aria-live="polite">
+          <span>已答 <strong id="answered-count">0</strong></span>
+          <span>正确 <strong id="correct-count">0</strong></span>
+          <span>正确率 <strong id="accuracy-rate">0%</strong></span>
+        </div>
+
+        <section id="author-quiz">
+          <nav class="direction-tabs" aria-label="作品选择出题方向">
+            <button id="author-to-work" class="direction-tab active" type="button">作家选作品</button>
+            <button id="work-to-author" class="direction-tab" type="button">作品选作家</button>
+          </nav>
+
+          <section class="question-card" aria-live="polite">
+            <p id="question-prompt" class="prompt-label">请选择这位作家的作品</p>
+            <h2 id="author-name">加载中...</h2>
+            <p id="author-name-zh" class="author-zh"></p>
+          </section>
+
+          <div id="options" class="options-grid"></div>
+
+          <section id="feedback" class="feedback" aria-live="polite"></section>
+
+          <footer class="actions">
+            <button id="next-question" class="next-button" type="button">下一题</button>
+          </footer>
+        </section>
+
+        <section id="term-quiz" class="term-quiz hidden">
+          <div id="term-score" class="score-row" aria-live="polite">
+            <span>进度 <strong id="term-progress">0 / 0</strong></span>
+            <span>已提交 <strong id="term-answered">0</strong></span>
+          </div>
+
+          <section class="question-card" aria-live="polite">
+            <p class="prompt-label">请默写该术语的英文定义</p>
+            <h2 id="term-name">加载中...</h2>
+            <p id="term-name-zh" class="author-zh"></p>
+          </section>
+
+          <label class="dictation-field" for="term-answer">
+            <span>你的答案</span>
+            <textarea id="term-answer" rows="7" placeholder="在这里默写英文定义"></textarea>
+          </label>
+
+          <section id="term-feedback" class="term-feedback" aria-live="polite"></section>
+
+          <footer class="actions term-actions">
+            <button id="submit-term" class="next-button" type="button">提交</button>
+            <button id="next-term" class="secondary-button" type="button">下一题</button>
+            <button id="restart-terms" class="secondary-button" type="button">重新洗牌</button>
+          </footer>
+        </section>
+      </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="data_shuyu.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
